@@ -2,1059 +2,585 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>皮膚外用藥查詢</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>皮膚外用藥查詢手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f5f0eb;--card:#fffcf8;--card2:#f0ebe4;
+  --accent:#3d7c5f;--accent2:#2a5a43;--accent-light:#e8f3ec;
+  --warn:#c0392b;--warn-light:#fdeaea;
+  --info:#2471a3;--info-light:#e8f0fa;
+  --text:#2c2417;--text2:#6b5e50;--text3:#9a8d7f;
+  --border:#ddd5cb;--border2:#c9bfb2;
+  --tag-acne:#e67e22;--tag-vaginal:#8e44ad;--tag-steroid:#2980b9;
+  --tag-antifungal:#27ae60;--tag-psoriasis:#e74c3c;--tag-wound:#16a085;
+  --tag-itch:#f39c12;--tag-burn:#d35400;--tag-scabies:#7f8c8d;
+  --tag-hemorrhoid:#6c3483;--tag-keratolytic:#839192;--tag-astringent:#5d6d7e;
+  --tag-gum:#1abc9c;--tag-cosmetic:#e91e63;--tag-alopecia:#34495e;--tag-other:#95a5a6;
+  --shadow:0 2px 12px rgba(44,36,23,0.08);
+  --radius:14px;
+}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:90px;-webkit-font-smoothing:antialiased}
 
-  :root {
-    --bg: #0f1117;
-    --card: #1a1d27;
-    --card2: #222535;
-    --accent: #4ade80;
-    --accent2: #22d3ee;
-    --accent3: #f59e0b;
-    --accent4: #f87171;
-    --text: #e8eaf0;
-    --text2: #9ca3af;
-    --border: #2d3148;
-    --tag-bg: #1e2235;
-  }
+/* ══ HEADER ══ */
+.header{background:linear-gradient(135deg,#3d7c5f 0%,#2a5a43 60%,#1e4433 100%);padding:18px 16px 14px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+.header-inner{display:flex;align-items:center;gap:10px}
+.header .logo{width:38px;height:38px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;backdrop-filter:blur(4px)}
+.header h1{font-size:16px;font-weight:700;color:#fff;letter-spacing:1px}
+.header .sub{font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  
-  body {
-    font-family: 'Noto Sans TC', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding-bottom: 80px;
-  }
+/* ══ SEARCH ══ */
+.search-area{padding:12px 16px 8px;position:sticky;top:70px;z-index:99;background:var(--bg)}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none}
+.search-wrap input{width:100%;height:44px;border:2px solid var(--border);border-radius:22px;padding:0 40px 0 40px;font-size:15px;background:var(--card);color:var(--text);outline:none;font-family:inherit;transition:border .2s}
+.search-wrap input:focus{border-color:var(--accent)}
+.clear-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:none;background:var(--card2);border-radius:50%;cursor:pointer;font-size:14px;color:var(--text2);display:none;line-height:28px;text-align:center}
 
-  /* HEADER */
-  .header {
-    background: linear-gradient(135deg, #0f1117 0%, #1a1d27 100%);
-    padding: 20px 16px 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
-  }
-  .header-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .logo {
-    width: 36px; height: 36px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; flex-shrink: 0;
-  }
-  .header h1 {
-    font-size: 17px; font-weight: 700;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    letter-spacing: 0.5px;
-  }
-  .header p { font-size: 11px; color: var(--text2); margin-top: 1px; }
+/* ══ TABS (bottom nav) ══ */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom,0)}
+.bottom-nav button{flex:1;border:none;background:none;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--text3);cursor:pointer;font-family:inherit;transition:color .2s}
+.bottom-nav button.active{color:var(--accent)}
+.bottom-nav button svg{width:22px;height:22px}
 
-  /* SEARCH */
-  .search-wrap {
-    position: relative;
-    margin-bottom: 12px;
-  }
-  .search-icon {
-    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-    color: var(--text2); font-size: 16px; pointer-events: none;
-  }
-  #searchInput {
-    width: 100%;
-    padding: 11px 40px 11px 38px;
-    background: var(--card2);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    color: var(--text);
-    font-size: 15px;
-    font-family: 'Noto Sans TC', sans-serif;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  #searchInput:focus { border-color: var(--accent); }
-  #searchInput::placeholder { color: var(--text2); }
-  .clear-btn {
-    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; color: var(--text2);
-    font-size: 18px; cursor: pointer; display: none; padding: 4px;
-  }
+/* ══ CATEGORY PILLS ══ */
+.cat-scroll{padding:6px 16px 10px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-pill{display:inline-block;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1.5px solid var(--border);background:var(--card);color:var(--text2);margin-right:6px;cursor:pointer;transition:all .2s;vertical-align:middle}
+.cat-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-  /* CATEGORY TABS */
-  .cat-scroll {
-    overflow-x: auto; 
-    display: flex; gap: 8px;
-    padding-bottom: 12px;
-    scrollbar-width: none;
-  }
-  .cat-scroll::-webkit-scrollbar { display: none; }
-  .cat-btn {
-    flex-shrink: 0;
-    padding: 5px 12px;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    background: transparent;
-    color: var(--text2);
-    font-size: 12px;
-    font-family: 'Noto Sans TC', sans-serif;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .cat-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0f1117;
-    font-weight: 700;
-  }
+/* ══ DRUG CARDS ══ */
+.cards{padding:0 16px}
+.drug-card{background:var(--card);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+.drug-card-head{padding:14px 14px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;cursor:pointer}
+.drug-card-left{flex:1;min-width:0}
+.drug-brand{font-size:16px;font-weight:700;color:var(--text);line-height:1.3}
+.drug-cn{font-size:13px;color:var(--text2);margin-top:2px}
+.drug-comp{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.4}
+.drug-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.drug-tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+.drug-card-arrow{width:24px;height:24px;color:var(--text3);flex-shrink:0;transition:transform .3s}
+.drug-card-arrow.open{transform:rotate(180deg)}
 
-  /* RESULTS COUNT */
-  .results-info {
-    padding: 10px 16px 6px;
-    font-size: 12px;
-    color: var(--text2);
-  }
-  .results-info span { color: var(--accent); font-weight: 700; }
+/* ══ EXPANDED DETAIL ══ */
+.drug-detail{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.drug-detail.open{max-height:3000px}
+.drug-detail-inner{padding:0 14px 14px;border-top:1px solid var(--border)}
 
-  /* CARDS */
-  .cards { padding: 0 12px; }
+.detail-section{margin-top:12px}
+.detail-section h4{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.detail-section h4 svg{width:14px;height:14px}
 
-  .drug-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    margin-bottom: 12px;
-    overflow: hidden;
-    transition: transform 0.15s, box-shadow 0.15s;
-    cursor: pointer;
-  }
-  .drug-card:active { transform: scale(0.98); }
+.note-item{font-size:13px;line-height:1.7;color:var(--text);padding:4px 0;padding-left:16px;position:relative}
+.note-item::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent-light);border:1.5px solid var(--accent)}
+.note-warn{color:var(--warn);font-weight:500}
+.note-highlight{background:linear-gradient(transparent 60%,#fef3c7 60%);padding:0 2px}
 
-  .card-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 14px 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .cat-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .card-names { flex: 1; min-width: 0; }
-  .drug-brand {
-    font-size: 15px; font-weight: 700;
-    letter-spacing: 0.3px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .drug-zh {
-    font-size: 12px; color: var(--text2);
-    margin-top: 1px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .cat-tag {
-    flex-shrink: 0;
-    padding: 3px 8px;
-    border-radius: 8px;
-    font-size: 10px; font-weight: 700;
-    background: var(--tag-bg);
-  }
+/* usage box */
+.usage-box{background:var(--accent-light);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px;line-height:1.7;color:var(--accent2)}
+.usage-box strong{color:var(--accent2)}
 
-  .card-body { padding: 12px 14px; }
+/* ══ STEROID TABLE (potency page) ══ */
+.potency-page,.edu-page{padding:16px;display:none}
+.potency-page.active,.edu-page.active{display:block}
 
-  .info-row {
-    display: flex; align-items: flex-start; gap: 8px;
-    margin-bottom: 8px;
-    font-size: 13px;
-  }
-  .info-row:last-child { margin-bottom: 0; }
-  .info-label {
-    color: var(--text2); font-size: 11px; font-weight: 500;
-    white-space: nowrap; margin-top: 1px;
-    min-width: 28px;
-  }
-  .info-val { color: var(--text); line-height: 1.5; }
+.potency-card{background:var(--card);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+.potency-header{padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#fff}
+.potency-items{padding:6px 14px 10px}
+.potency-item{font-size:13px;padding:5px 0;border-bottom:1px dashed var(--border);color:var(--text)}
+.potency-item:last-child{border:none}
+.potency-item span{display:block;font-size:11px;color:var(--text3)}
 
-  /* EXPANDABLE NOTES */
-  .notes-section {
-    border-top: 1px solid var(--border);
-    overflow: hidden;
-    max-height: 0;
-    transition: max-height 0.3s ease;
-  }
-  .notes-section.open { max-height: 2000px; }
-  .notes-inner { padding: 12px 14px; }
-  .notes-inner h4 {
-    font-size: 11px; font-weight: 700; color: var(--accent3);
-    letter-spacing: 1px; text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-  .note-item {
-    display: flex; gap: 8px;
-    margin-bottom: 7px;
-    font-size: 12.5px; line-height: 1.6; color: var(--text2);
-  }
-  .note-num {
-    color: var(--accent); font-weight: 700;
-    flex-shrink: 0; width: 16px; text-align: right;
-  }
+/* dosage form table */
+.form-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+.form-table th{background:var(--accent);color:#fff;padding:8px 10px;text-align:left;font-weight:500}
+.form-table td{padding:8px 10px;border-bottom:1px solid var(--border)}
+.form-table tr:last-child td{border:none}
 
-  .expand-btn {
-    width: 100%; padding: 9px;
-    background: var(--tag-bg);
-    border: none; border-top: 1px solid var(--border);
-    color: var(--text2);
-    font-size: 12px; font-family: 'Noto Sans TC', sans-serif;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    transition: background 0.15s;
-  }
-  .expand-btn:active { background: var(--border); }
-  .expand-icon { transition: transform 0.25s; }
-  .expand-icon.rotated { transform: rotate(180deg); }
+/* ══ EDU PAGE ══ */
+.edu-card{background:var(--card);border-radius:var(--radius);margin-bottom:14px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.edu-card h3{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.edu-item{font-size:13px;line-height:1.8;color:var(--text);padding:3px 0 3px 16px;position:relative}
+.edu-item::before{content:"▸";position:absolute;left:0;color:var(--accent)}
 
-  /* POTENCY BADGE for steroids */
-  .potency-badge {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 2px 8px; border-radius: 6px;
-    font-size: 11px; font-weight: 700;
-    margin-top: 4px;
-  }
+/* flow chart */
+.flow-row{display:flex;gap:6px;margin:10px 0;overflow-x:auto;padding-bottom:4px}
+.flow-box{flex:1;min-width:100px;background:var(--accent-light);border-radius:10px;padding:8px;text-align:center;font-size:11px;line-height:1.5;color:var(--accent2);border:1px solid rgba(61,124,95,0.2)}
+.flow-box strong{display:block;font-size:12px;margin-bottom:2px}
 
-  /* HIGHLIGHT */
-  mark {
-    background: rgba(74,222,128,0.25);
-    color: var(--accent);
-    border-radius: 3px;
-    padding: 0 2px;
-  }
+/* disease guide */
+.disease-title{display:inline-block;background:var(--accent);color:#fff;padding:4px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:10px}
 
-  /* EMPTY STATE */
-  .empty {
-    text-align: center; padding: 60px 20px;
-    color: var(--text2);
-  }
-  .empty-icon { font-size: 48px; margin-bottom: 12px; }
-  .empty h3 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+/* ══ COUNTER ══ */
+.result-count{padding:2px 16px 8px;font-size:12px;color:var(--text3)}
 
-  /* BOTTOM NAV */
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    padding: 8px 0 env(safe-area-inset-bottom, 8px);
-    display: flex;
-  }
-  .nav-btn {
-    flex: 1; background: none; border: none;
-    color: var(--text2); font-size: 10px;
-    font-family: 'Noto Sans TC', sans-serif;
-    padding: 4px;
-    cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    transition: color 0.15s;
-  }
-  .nav-btn.active { color: var(--accent); }
-  .nav-btn .nav-icon { font-size: 20px; }
+/* ══ ANIMATIONS ══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.drug-card{animation:fadeUp .3s ease both}
 
-  /* STEROID POTENCY TABLE */
-  .potency-table { padding: 12px; display: none; }
-  .potency-table.visible { display: block; }
-  .potency-title {
-    font-size: 14px; font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 12px;
-    padding: 0 4px;
-  }
-  .potency-row {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin-bottom: 8px;
-  }
-  .potency-bar {
-    width: 6px; border-radius: 3px; flex-shrink: 0;
-    align-self: stretch; min-height: 30px;
-  }
-  .potency-info { flex: 1; }
-  .potency-level { font-size: 11px; color: var(--text2); }
-  .potency-drugs { font-size: 13px; font-weight: 500; margin-top: 2px; }
-
-  /* VIEW TOGGLE */
-  .view-section { display: none; }
-  .view-section.active { display: block; }
-
-  /* ABOUT / TIPS */
-  .tips-wrap { padding: 12px; }
-  .tip-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
-  }
-  .tip-card h3 {
-    font-size: 13px; font-weight: 700;
-    color: var(--accent2); margin-bottom: 8px;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .tip-item {
-    font-size: 12.5px; color: var(--text2);
-    line-height: 1.65;
-    padding: 5px 0;
-    border-bottom: 1px solid var(--border);
-    display: flex; gap: 8px;
-  }
-  .tip-item:last-child { border-bottom: none; }
-  .tip-dot { color: var(--accent); flex-shrink: 0; }
+/* ══ RESPONSIVE ══ */
+@media(min-width:600px){
+  .cards{max-width:560px;margin:0 auto}
+  .potency-page,.edu-page{max-width:560px;margin:0 auto}
+}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="header-top">
+  <div class="header-inner">
     <div class="logo">💊</div>
     <div>
       <h1>皮膚外用藥查詢手冊</h1>
-      <p>義大醫療藥劑部 · 2021/11/09</p>
+      <div class="sub">義大醫療財團法人藥劑部 · 完整版</div>
     </div>
-  </div>
-  <div class="search-wrap" id="searchWrap" style="display:none">
-    <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="搜尋商品名、成分、中文名…" autocomplete="off">
-    <button class="clear-btn" id="clearBtn">✕</button>
-  </div>
-  <div class="cat-scroll" id="catScroll" style="display:none">
-    <button class="cat-btn active" data-cat="all">全部</button>
-    <button class="cat-btn" data-cat="抗痤瘡">抗痤瘡</button>
-    <button class="cat-btn" data-cat="陰道外用">陰道外用</button>
-    <button class="cat-btn" data-cat="類固醇">類固醇</button>
-    <button class="cat-btn" data-cat="抗黴菌">抗黴菌</button>
-    <button class="cat-btn" data-cat="抗乾癬">抗乾癬</button>
-    <button class="cat-btn" data-cat="外傷">外傷</button>
-    <button class="cat-btn" data-cat="止癢">止癢</button>
-    <button class="cat-btn" data-cat="燙傷">燙傷</button>
-    <button class="cat-btn" data-cat="抗疥蟲">抗疥蟲</button>
-    <button class="cat-btn" data-cat="痔瘡">痔瘡</button>
-    <button class="cat-btn" data-cat="角質軟化">角質軟化</button>
-    <button class="cat-btn" data-cat="收斂">收斂</button>
-    <button class="cat-btn" data-cat="牙齦腫">牙齦腫</button>
-    <button class="cat-btn" data-cat="外觀改善">外觀改善</button>
-    <button class="cat-btn" data-cat="雄性禿">雄性禿</button>
-    <button class="cat-btn" data-cat="其他">其他</button>
   </div>
 </div>
 
-<!-- SEARCH VIEW -->
-<div class="view-section active" id="viewSearch">
-  <div class="results-info" id="resultsInfo"></div>
+<div id="page-search">
+  <div class="search-area">
+    <div class="search-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="searchInput" type="text" placeholder="搜尋藥品名、成分、適應症…" autocomplete="off" autocorrect="off" autocapitalize="off">
+      <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+    </div>
+  </div>
+  <div class="cat-scroll" id="catScroll"></div>
+  <div class="result-count" id="resultCount"></div>
   <div class="cards" id="cardList"></div>
 </div>
 
-<!-- STEROID POTENCY VIEW -->
-<div class="view-section" id="viewPotency">
-  <div class="potency-table visible">
-    <div class="potency-title">⚡ 類固醇效價分級</div>
-    <div class="potency-row">
-      <div class="potency-bar" style="background:#ef4444"></div>
-      <div class="potency-info">
-        <div class="potency-level">第一級（超強效）</div>
-        <div class="potency-drugs">Clobetasol ointment 可立舒軟膏<br>Vimax foaming solution 可易適泡沫液</div>
-      </div>
-      <div style="font-size:11px;color:#ef4444;font-weight:700">0.05%</div>
-    </div>
-    <div class="potency-row">
-      <div class="potency-bar" style="background:#f97316"></div>
-      <div class="potency-info">
-        <div class="potency-level">第二級（強效）</div>
-        <div class="potency-drugs">Ciprosone cream 敏撲寧乳膏<br>Topsym cream 妥膚淨親水軟膏<br>Topsym lotion 妥膚淨洗劑</div>
-      </div>
-      <div style="font-size:11px;color:#f97316;font-weight:700">0.05%</div>
-    </div>
-    <div class="potency-row">
-      <div class="potency-bar" style="background:#f59e0b"></div>
-      <div class="potency-info">
-        <div class="potency-level">第三級（強效）</div>
-        <div class="potency-drugs">Nerison fatty ointment 乃利爽脂肪性軟膏</div>
-      </div>
-      <div style="font-size:11px;color:#f59e0b;font-weight:700">0.1%</div>
-    </div>
-    <div class="potency-row">
-      <div class="potency-bar" style="background:#eab308"></div>
-      <div class="potency-info">
-        <div class="potency-level">第四級（中效）</div>
-        <div class="potency-drugs">Elisone cream 安膚樂乳膏</div>
-      </div>
-      <div style="font-size:11px;color:#eab308;font-weight:700">0.1%</div>
-    </div>
-    <div class="potency-row">
-      <div class="potency-bar" style="background:#84cc16"></div>
-      <div class="potency-info">
-        <div class="potency-level">第五級（中效）</div>
-        <div class="potency-drugs">Deflusone DMS cream 德敏妍乳膏<br>Futisone cream 膚益舒乳膏</div>
-      </div>
-      <div style="font-size:11px;color:#84cc16;font-weight:700">0.05%</div>
-    </div>
-    <div class="potency-row">
-      <div class="potency-bar" style="background:#22c55e"></div>
-      <div class="potency-info">
-        <div class="potency-level">第六級（弱效）</div>
-        <div class="potency-drugs">Cloba cream 可貝乳膏</div>
-      </div>
-      <div style="font-size:11px;color:#22c55e;font-weight:700">0.05%</div>
-    </div>
-    <div class="potency-row">
-      <div class="potency-bar" style="background:#4ade80"></div>
-      <div class="potency-info">
-        <div class="potency-level">第七級（弱效）</div>
-        <div class="potency-drugs">Cort.S. ointment 皮質醇軟膏</div>
-      </div>
-      <div style="font-size:11px;color:#4ade80;font-weight:700">1%</div>
-    </div>
+<div class="potency-page" id="page-potency"></div>
+<div class="edu-page" id="page-edu"></div>
 
-    <div style="margin-top:16px">
-    <div class="potency-title">📋 劑型選擇指南</div>
-    <div class="potency-row" style="flex-direction:column;align-items:flex-start;gap:6px">
-      <div style="display:flex;gap:10px;width:100%">
-        <div class="potency-bar" style="background:#a78bfa;min-height:auto;height:auto;width:4px;border-radius:2px"></div>
-        <div>
-          <div style="font-size:12px;font-weight:700;color:#a78bfa">軟膏 Ointment</div>
-          <div style="font-size:12px;color:var(--text2);margin-top:3px">黏稠度最高・適合光滑無毛髮、乾燥或角質化部位</div>
-        </div>
-      </div>
-      <div style="display:flex;gap:10px;width:100%">
-        <div style="background:#22d3ee;width:4px;border-radius:2px;flex-shrink:0"></div>
-        <div>
-          <div style="font-size:12px;font-weight:700;color:#22d3ee">乳膏 Cream</div>
-          <div style="font-size:12px;color:var(--text2);margin-top:3px">易推展、可水洗不油膩・適合皮膚濕潤或流汗部位</div>
-        </div>
-      </div>
-      <div style="display:flex;gap:10px;width:100%">
-        <div style="background:#4ade80;width:4px;border-radius:2px;flex-shrink:0"></div>
-        <div>
-          <div style="font-size:12px;font-weight:700;color:#4ade80">凝膠 Gel / 洗劑 Lotion</div>
-          <div style="font-size:12px;color:var(--text2);margin-top:3px">清爽・適合毛髮濃密部位</div>
-        </div>
-      </div>
-    </div>
-    </div>
-  </div>
-</div>
-
-<!-- TIPS VIEW -->
-<div class="view-section" id="viewTips">
-  <div class="tips-wrap">
-    <div class="tip-card">
-      <h3>🧴 外用製劑通用原則</h3>
-      <div class="tip-item"><span class="tip-dot">→</span>使用前先洗手</div>
-      <div class="tip-item"><span class="tip-dot">→</span>只塗薄薄一層即可，不用多</div>
-      <div class="tip-item"><span class="tip-dot">→</span>擠出來的藥不放回管內</div>
-      <div class="tip-item"><span class="tip-dot">→</span>用完蓋緊蓋子</div>
-      <div class="tip-item"><span class="tip-dot">→</span>沒有醫師指示，不加蓋覆蓋患部</div>
-      <div class="tip-item"><span class="tip-dot">→</span>照指示用法使用</div>
-    </div>
-    <div class="tip-card">
-      <h3>🩹 塗抹方向</h3>
-      <div class="tip-item"><span class="tip-dot">↗</span><div><strong style="color:var(--text)">有傷口</strong>：向外螺旋塗抹，避免傷口感染</div></div>
-      <div class="tip-item"><span class="tip-dot">↙</span><div><strong style="color:var(--text)">具感染性的濕疹</strong>：由外往內塗，以免病灶擴大</div></div>
-    </div>
-    <div class="tip-card">
-      <h3>📅 開封後效期</h3>
-      <div class="tip-item"><span class="tip-dot">•</span>Ointment / Cream：開封後 <strong style="color:var(--accent3)">1個月</strong>內使用完畢</div>
-      <div class="tip-item"><span class="tip-dot">•</span>Gel：開封後 <strong style="color:var(--accent2)">3個月</strong>內使用完畢</div>
-      <div class="tip-item"><span class="tip-dot">•</span>舒利達乳膏（Soolantra）：開封後 <strong style="color:var(--accent4)">6個月</strong>內使用完畢</div>
-    </div>
-    <div class="tip-card">
-      <h3>🦶 香港腳處理原則</h3>
-      <div class="tip-item"><span class="tip-dot">•</span>輕微、局部 → 外用抗黴菌藥膏</div>
-      <div class="tip-item"><span class="tip-dot">•</span>頑固、反覆 → 外用＋口服藥（2-6週）</div>
-      <div class="tip-item"><span class="tip-dot">•</span>角質增厚 → 外用＋口服＋角質軟化藥</div>
-      <div class="tip-item"><span class="tip-dot">•</span>開放性傷口 → 抗生素藥膏</div>
-    </div>
-    <div class="tip-card">
-      <h3>⚠️ 特殊注意</h3>
-      <div class="tip-item"><span class="tip-dot">!</span>C.B oint、Sinbaby、燙膚舒乳膏：<strong style="color:var(--accent4)">蠶豆症患者禁止</strong>使用</div>
-      <div class="tip-item"><span class="tip-dot">!</span>齒博士牙齦膏：<strong style="color:var(--accent4)">3歲以下幼童禁止</strong>使用</div>
-      <div class="tip-item"><span class="tip-dot">!</span>益欣凝膠：<strong style="color:var(--accent4)">30個月以下幼兒禁止</strong>使用</div>
-      <div class="tip-item"><span class="tip-dot">!</span>黴菌治療難以根治，請遵循醫囑完成療程</div>
-    </div>
-  </div>
-</div>
-
-<!-- BOTTOM NAV -->
 <div class="bottom-nav">
-  <button class="nav-btn active" id="navSearch" onclick="switchView('search')">
-    <span class="nav-icon">🔍</span>查詢
+  <button class="active" onclick="switchTab('search')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    查詢
   </button>
-  <button class="nav-btn" id="navPotency" onclick="switchView('potency')">
-    <span class="nav-icon">⚡</span>效價表
+  <button onclick="switchTab('potency')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    效價表
   </button>
-  <button class="nav-btn" id="navTips" onclick="switchView('tips')">
-    <span class="nav-icon">💡</span>衛教重點
+  <button onclick="switchTab('edu')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+    衛教
   </button>
 </div>
 
 <script>
-const CAT_COLORS = {
-  '抗痤瘡': '#f87171',
-  '陰道外用': '#f472b6',
-  '類固醇': '#fb923c',
-  '抗黴菌': '#4ade80',
-  '抗乾癬': '#a78bfa',
-  '外傷': '#60a5fa',
-  '止癢': '#34d399',
-  '燙傷': '#fbbf24',
-  '抗疥蟲': '#f97316',
-  '痔瘡': '#e879f9',
-  '角質軟化': '#94a3b8',
-  '收斂': '#67e8f9',
-  '牙齦腫': '#86efac',
-  '外觀改善': '#fda4af',
-  '雄性禿': '#c4b5fd',
-  '其他': '#6ee7b7',
-};
-
+// ═══════════════════════════════════════════════
+// COMPLETE DRUG DATABASE — matching PDF page by page
+// ═══════════════════════════════════════════════
 const DRUGS = [
-  // 抗痤瘡
-  {
-    brand: 'Tifforly gel',
-    zh: '蒂膚麗凝膠',
-    ingredient: 'Adapalene 0.1%, 15g/tube',
-    cat: '抗痤瘡',
-    usage: '睡前使用一次',
-    notes: ['使用後要盡量避免陽光曝曬（包含日光燈），並做好防曬措施','避免接觸眼睛及黏膜','只需塗抹薄薄一層於患部即可']
-  },
-  {
-    brand: 'Aczo gel',
-    zh: '雅若凝膠',
-    ingredient: 'Benzoyl Peroxide 5%, 10g/tube',
-    cat: '抗痤瘡',
-    usage: '一天一到兩次',
-    notes: ['使用後要盡量避免陽光曝曬（包含日光燈），並做好防曬措施','避免接觸眼睛及黏膜','只需塗抹薄薄一層於患部即可']
-  },
-  // 陰道外用
-  {
-    brand: 'Premarin Vaginal Cream',
-    zh: '普力馬林陰道乳膏',
-    ingredient: 'Estrogens conjugated 0.65mg/g, 14g/tube',
-    cat: '陰道外用',
-    usage: '建議睡前使用，用3週休息1週，或週期性短期使用',
-    notes: ['室溫下保存即可','開始前應取得完整病史及家族病史，並定期體檢（血壓、乳房、腹部、骨盆腔、子宮頸抹片）','陰道塗抹部位不適包括燒痛、刺激感','使用過量可能引起噁心、嘔吐、乳房觸痛、頭暈、腹痛；婦女可能出現停藥後出血']
-  },
-  // 類固醇
-  {
-    brand: 'Ciprosone cream',
-    zh: '敏撲寧乳膏',
-    ingredient: 'Betamethasone 0.5mg/g, 5g/tube',
-    cat: '類固醇',
-    potency: '第二級（強效）',
-    potencyColor: '#f97316',
-    notes: ['只需塗抹薄薄一層在患部即可','勿自行停藥、調藥，避免長期或大量廣範圍塗抹使用','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Vimax foaming solution',
-    zh: '可易適泡沫液',
-    ingredient: 'Clobetasol 0.05%, 25ml/bot',
-    cat: '類固醇',
-    potency: '第一級（超強效）',
-    potencyColor: '#ef4444',
-    notes: ['泡沫液使用時應垂直倒立擠出泡沫液在杯蓋內，再用手指挖取適量泡沫塗抹患處；勿將泡沫直接擠在患處以免藥物過量','勿自行停藥、調藥']
-  },
-  {
-    brand: 'Clobetasol ointment',
-    zh: '可立舒軟膏',
-    ingredient: 'Clobetasol 0.5mg/g, 7g/tube',
-    cat: '類固醇',
-    potency: '第一級（超強效）',
-    potencyColor: '#ef4444',
-    notes: ['只需塗抹薄薄一層在患部即可','勿自行停藥、調藥，避免長期或大量廣範圍塗抹使用','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Cloba cream',
-    zh: '可貝乳膏',
-    ingredient: 'Clobetasone 0.5mg/g, 5g/tube',
-    cat: '類固醇',
-    potency: '第六級（弱效）',
-    potencyColor: '#22c55e',
-    notes: ['只需塗抹薄薄一層在患部即可','勿自行停藥、調藥','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Topsym cream',
-    zh: '妥膚淨親水軟膏',
-    ingredient: 'Fluocinonide 0.05%, 5g/tube',
-    cat: '類固醇',
-    potency: '第二級（強效）',
-    potencyColor: '#f97316',
-    notes: ['只需塗抹薄薄一層在患部即可','勿自行停藥、調藥','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Topsym lotion',
-    zh: '妥膚淨洗劑',
-    ingredient: 'Fluocinonide 0.05%, 10ml/bot',
-    cat: '類固醇',
-    potency: '第二級（強效）',
-    potencyColor: '#f97316',
-    notes: ['適合毛髮濃密部位使用','勿自行停藥、調藥']
-  },
-  {
-    brand: 'Nerison fatty ointment',
-    zh: '乃利爽脂肪性軟膏',
-    ingredient: 'Diflucortolone 0.1%, 10g/tube',
-    cat: '類固醇',
-    potency: '第三級（強效）',
-    potencyColor: '#f59e0b',
-    notes: ['只需塗抹薄薄一層在患部即可','勿自行停藥、調藥','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Futisone cream',
-    zh: '膚益舒乳膏',
-    ingredient: 'Fluticasone 0.05%, 15g/tube',
-    cat: '類固醇',
-    potency: '第五級（中效）',
-    potencyColor: '#84cc16',
-    notes: ['只需塗抹薄薄一層在患部即可','勿自行停藥、調藥','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Deflusone DMS cream',
-    zh: '德敏妍乳膏',
-    ingredient: 'Fluticasone 0.05%, 20g/tube',
-    cat: '類固醇',
-    potency: '第五級（中效）',
-    potencyColor: '#84cc16',
-    notes: ['只需塗抹薄薄一層在患部即可','勿自行停藥、調藥','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Elisone cream',
-    zh: '安膚樂乳膏',
-    ingredient: 'Mometasone 0.1%, 5g/tube',
-    cat: '類固醇',
-    potency: '第四級（中效）',
-    potencyColor: '#eab308',
-    notes: ['只需塗抹薄薄一層在患部即可','勿自行停藥、調藥','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Cort.S. ointment',
-    zh: '皮質醇軟膏',
-    ingredient: 'Hydrocortisone 1%, 50g/bot',
-    cat: '類固醇',
-    potency: '第七級（弱效）',
-    potencyColor: '#4ade80',
-    notes: ['只需塗抹薄薄一層在患部即可','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Ureson',
-    zh: '優膚松乳膏',
-    ingredient: 'Hydrocortisone 10mg + Urea 100mg/g, 16g/tube',
-    cat: '類固醇',
-    notes: ['只需塗抹薄薄一層在患部即可']
-  },
-  {
-    brand: 'Flucort-F',
-    zh: '膚潤康益福軟膏',
-    ingredient: 'Fluocinolone 0.25mg + Fradiomycin 3.5mg/g, 5g/tube',
-    cat: '類固醇',
-    notes: ['只需塗抹薄薄一層在患部即可']
-  },
-  {
-    brand: 'Ulex',
-    zh: '悠力素乳膏',
-    ingredient: 'Hydrocortisone 2.5mg + Crotamiton 100mg/g, 10g/tube',
-    cat: '類固醇',
-    notes: ['含類固醇，對類固醇或Crotamiton過敏者不可使用','請勿用於臉部、眼睛、黏膜及傷口處']
-  },
-  {
-    brand: 'Econalone',
-    zh: '欲克黴乳膏',
-    ingredient: 'Econazole 10g + Triamcinolone 1mg, 10g/tube',
-    cat: '類固醇',
-    notes: ['兼具抗黴菌及抗發炎效果','只需塗抹薄薄一層在患部即可']
-  },
-  {
-    brand: 'Daivobet',
-    zh: '得膚寶軟膏劑',
-    ingredient: 'Betamethasone 0.5mg + Calcipotriol 50mcg/g, 30g/tube',
-    cat: '類固醇',
-    notes: ['避免大面積使用於受損皮膚、密閉性療法、黏膜與皮膚皺摺處','Oint/Cream開封後1個月內使用完畢']
-  },
-  {
-    brand: 'Xamiol Gel',
-    zh: '絲玫歐凝膠',
-    ingredient: 'Betamethasone 0.5mg + Calcipotriol 50mcg/g, 30g/bot',
-    cat: '類固醇',
-    notes: ['開封後請於3個月內使用完畢','使用前需振搖，使用後不要立刻洗頭','不可過度曝曬於天然或人工日光下','避免大面積使用於受損皮膚']
-  },
-  // 抗黴菌
-  {
-    brand: 'Mentax',
-    zh: '黴可舒乳膏',
-    ingredient: 'Butenafine 1%, 10g/tube',
-    cat: '抗黴菌',
-    notes: ['黴菌治療難以根治，請遵循醫囑完成療程，勿擅自停藥','置於小孩接觸不到之處','避免陽光直射，宜保存於陰涼處']
-  },
-  {
-    brand: 'Mycosten',
-    zh: '黴克頓乳膏',
-    ingredient: 'Clotrimazole 10mg/g, 10g/tube',
-    cat: '抗黴菌',
-    notes: ['黴菌治療難以根治，請遵循醫囑完成療程','曾對imidazole類藥物過敏者須謹慎（可能有交叉反應）']
-  },
-  {
-    brand: 'Zalain gel',
-    zh: '達來外用凝膠',
-    ingredient: 'Sertaconazole 2%, 30ml/bot',
-    cat: '抗黴菌',
-    usage: '取適量塗抹於頭皮或頭髮，3-5分鐘後清水沖洗，一週兩次，連續2-4週',
-    notes: ['黴菌治療難以根治，請遵循醫囑完成療程','曾對imidazole類藥物過敏者須謹慎']
-  },
-  {
-    brand: 'Exelderm',
-    zh: '優足達親水軟膏',
-    ingredient: 'Sulconazole nitrate 1%, 5g/tube',
-    cat: '抗黴菌',
-    notes: ['黴菌治療難以根治，請遵循醫囑完成療程','避免陽光直射']
-  },
-  {
-    brand: 'Pasca',
-    zh: '保濕康凝膠',
-    ingredient: 'Tolnaftate 20mg + Methyl salicylate 20mg, 10g/tube',
-    cat: '抗黴菌',
-    notes: ['黴菌治療難以根治，請遵循醫囑完成療程']
-  },
-  // 抗乾癬
-  {
-    brand: 'Daivonex',
-    zh: '得膚寧軟膏',
-    ingredient: 'Calcipotriol 50mcg/g, 30g/tube',
-    cat: '抗乾癬',
-    notes: ['不建議使用於臉部，容易造成刺激反應','使用後須洗手','可能造成可逆性血鈣上升，若超出正常值則應停藥','置於室溫(15-25℃)、避免陽光照射，本製劑有可燃性，避免接觸火苗']
-  },
-  // 外傷
-  {
-    brand: 'Biodyne',
-    zh: '百潔碘軟膏',
-    ingredient: 'Povidone iodine 10%, 10g/tube',
-    cat: '外傷',
-    notes: ['室溫下儲放','開封後請鎖緊瓶蓋，並於1個月內使用完畢']
-  },
-  {
-    brand: 'Biomycin',
-    zh: '欣黴素藥膏',
-    ingredient: 'Neomycin 5mg + Tyrothricin 0.5mg/g, 30g/tube',
-    cat: '外傷',
-    notes: ['室溫下儲放','開封後請鎖緊瓶蓋，並於1個月內使用完畢']
-  },
-  {
-    brand: 'Fusidine cream',
-    zh: '膚喜定乳膏',
-    ingredient: 'Fusidic acid 2%, 5g/tube',
-    cat: '外傷',
-    notes: ['室溫下儲放','開封後請鎖緊瓶蓋，並於1個月內使用完畢']
-  },
-  {
-    brand: 'Fusidin cream',
-    zh: '膚即淨乳膏',
-    ingredient: 'Fusidic acid 2%, 15g/tube',
-    cat: '外傷',
-    notes: ['室溫下儲放','開封後請鎖緊瓶蓋，並於1個月內使用完畢']
-  },
-  // 止癢
-  {
-    brand: 'C.B oint',
-    zh: '強力施美藥膏',
-    ingredient: 'Chlorpheniramine, Lidocaine, Menthol, Camphor, 5g/tube',
-    cat: '止癢',
-    notes: ['蠶豆症患者禁止使用']
-  },
-  {
-    brand: 'Ichderm',
-    zh: '普膚乳膏',
-    ingredient: 'Doxepin 0.5%, 15g/tube',
-    cat: '止癢',
-    notes: ['健保規定限成人使用，每次處方不超過7天']
-  },
-  {
-    brand: 'Sinbaby lotion',
-    zh: '金貝比嬰兒擦劑',
-    ingredient: 'ZnO, Diphenhydramine, Dibucane, Camphor, Benzalkonium, Silicone Oil, 120ml/bot',
-    cat: '止癢',
-    notes: ['蠶豆症患者禁止使用']
-  },
-  // 燙傷
-  {
-    brand: 'Siliverzine',
-    zh: '燙膚舒乳膏',
-    ingredient: 'Sulfadiazine Silver 10mg, 20g/tube 或 500g/bot',
-    cat: '燙傷',
-    notes: ['開封後保存期限為一個月','開封後藥品顏色會逐漸變深，此為正常現象','建議使用非金屬器具取藥（金屬會加速顏色變深）','蠶豆症患者、肝/腎功能不良者要謹慎使用','患部須塗佈完全且厚度達2~3mm，第二天將前日乳膏以溫水清潔，再繼續塗敷']
-  },
-  // 抗疥蟲
-  {
-    brand: 'B.B.lotion',
-    zh: '利蝨洗液',
-    ingredient: 'Benzyl Benzoate 25%, 100ml/bot',
-    cat: '抗疥蟲',
-    usage: '疥瘡：塗抹全身（頸部到腳底），24小時後清洗。蝨感染：搓揉頭皮3-4分鐘後沖洗，24小時後徹底清洗',
-    notes: ['每次使用前請先振搖均勻','使用前先沐浴並擦乾']
-  },
-  // 痔瘡
-  {
-    brand: 'High-Xylmol',
-    zh: '樂癒痔軟膏',
-    ingredient: '1g: Lidocaine 25mg + Phenylephrine 1mg + Betamethasone 0.5mg',
-    cat: '痔瘡',
-    usage: '建議在排便後使用，使用前將肛門部位洗淨並擦乾',
-    notes: ['外痔：清潔後取適量塗抹於患部','內痔：打開軟管蓋子，將塗藥輔助器拴緊，小心插入直腸內至患部，擠出適量藥膏','使用後將輔助器與軟管分開，用少許肥皂和清水沖洗','可能會引起局部短暫刺激']
-  },
-  // 角質軟化
-  {
-    brand: 'Salic ointment',
-    zh: '速立康軟膏',
-    ingredient: 'Salicylic acid 2.5%, 10g/tube',
-    cat: '角質軟化',
-    notes: ['建議勿塗抹到正常皮膚，可能有刺激感和灼傷','只限外用，不能觸及眼睛或黏膜','勿大範圍及長期使用','若與其他藥膏一起使用，優先使用本品，能幫助後續藥膏更有效吸收']
-  },
-  {
-    brand: 'Duofilm solution',
-    zh: '治疣液',
-    ingredient: 'Salicylic acid 16.7% + Lactic acid 16.7%, 15ml/bot',
-    cat: '角質軟化',
-    usage: '患部用熱水浸泡5分鐘擦乾→磨去多餘角質→每天2次刷兩遍，每遍需等前一遍乾後才能再刷',
-    notes: ['建議勿塗抹到正常皮膚，可能有刺激感和灼傷','只限外用，不能觸及眼睛或黏膜']
-  },
-  // 收斂
-  {
-    brand: 'Zin ointment',
-    zh: '氧化鋅軟膏',
-    ingredient: 'Zinc oxide 20%, 28.4g/tube',
-    cat: '收斂',
-    notes: ['限外用，勿觸及眼睛或黏膜','可治療及預防尿布疹，以及燙傷、割傷或刮傷等輕微皮膚問題','使用後若症狀持續惡化超過7天或幾天後復發，應告知醫師','若出現皮膚搔癢、過敏、起疹等不尋常反應，請先就醫']
-  },
-  // 牙齦腫
-  {
-    brand: 'Enoxolone Gingival Paste',
-    zh: '齒博士牙齦膏',
-    ingredient: 'Enoxolone (甘草次酸) 1g, 80g/tube',
-    cat: '牙齦腫',
-    usage: '口腔清潔後取適量，用軟毛牙刷或手指頭輕輕按摩牙齦數分鐘，隨後漱口',
-    notes: ['有長期牙齦發炎、牙周病或假牙問題，建議應盡速就醫','有癲癇病史或最近發作，須告知醫師','小於3歲之幼童禁止使用（含薄荷成分，過量會引起痙攣）']
-  },
-  // 外觀改善
-  {
-    brand: 'Cleanfleck cream',
-    zh: '宜斑淨乳膏',
-    ingredient: 'Hydroquinone 40mg + Tretinoin 0.5mg + Fluocinolone 0.1mg, 5g/tube',
-    cat: '外觀改善',
-    usage: '一天一次，晚上睡前30分鐘前使用',
-    notes: ['不可塗抹於傷口、眼睛','塗抹於病灶，延伸至周圍正常皮膚半吋','不可加蓋於傷口','至少連續使用4週以上才能看到效果，需要耐心','晚上使用無皂鹼低刺激洗面乳後，再進行擦拭','早上注意防曬，配合防曬乳與衣物遮蔽']
-  },
-  {
-    brand: 'Hirudoid cream',
-    zh: '喜療瘀乳膏',
-    ingredient: 'Heparinoid, 14g/tube',
-    cat: '外觀改善',
-    usage: '用途：消腫、去瘀血、除疤',
-    notes: ['塗抹薄薄一層於患部即可']
-  },
-  // 雄性禿
-  {
-    brand: 'PBF Minoxidil solution 2%',
-    zh: '寶齡昇髮密碼養髮液 2%',
-    ingredient: 'Minoxidil 2%, 60ml/bot',
-    cat: '雄性禿',
-    usage: '每天使用兩次，每次1ml（按壓6下），均勻塗抹於患部',
-    notes: ['使用前患部必須完全乾燥，由患部中心開始塗抹','每日總劑量不得超過2ml']
-  },
-  {
-    brand: 'PBF Minoxidil solution 5%',
-    zh: '寶齡昇髮密碼養髮液 5%',
-    ingredient: 'Minoxidil 5%, 60ml/bot',
-    cat: '雄性禿',
-    usage: '每天使用兩次，每次1ml（按壓6下），均勻塗抹於患部',
-    notes: ['使用前患部必須完全乾燥，由患部中心開始塗抹','每日總劑量不得超過2ml']
-  },
-  // 其他
-  {
-    brand: 'Escin gel',
-    zh: '益欣凝膠',
-    ingredient: 'Escin 15mg/g, 30g/tube',
-    cat: '其他',
-    usage: '用途：改善慢性靜脈功能不全引起局部腫脹之輔助療法',
-    notes: ['勿接觸眼睛及黏膜','因含薄荷腦，禁止30個月以下幼兒使用']
-  },
-  {
-    brand: 'Soolantra',
-    zh: '舒利達乳膏',
-    ingredient: 'Ivermectin 10mg/g, 30g/tube',
-    cat: '其他',
-    usage: '用途：成人酒槽（丘疹膿皰皮疹）發炎病灶的局部治療',
-    notes: ['開封後請於6個月內使用完畢','每天使用一次，最多持續4個月；使用3個月後無改善應中止治療','臉部分5個區域，每區取豌豆大小藥膏量（前額、下巴、鼻子及兩頰）','薄薄一層塗抹於整個臉部，但避開眼睛、嘴唇及黏膜','藥品乾燥後可使用化妝品']
-  },
-  {
-    brand: 'Pinetarsol gel',
-    zh: '松木舒敏凝膠',
-    ingredient: 'Pinetarsol Gel含Tar 1.6% w/w, 100g/tube',
-    cat: '其他',
-    usage: '用途：牛皮癬、濕疹緩解皮膚搔癢',
-    notes: ['身體皮膚：清水沖濕→塗抹覆蓋患部→停留5-10分鐘按摩起泡→清水沖洗','頭皮：清水沖濕→塗抹頭皮患部→停留10-20分鐘→清水沖洗','不應使用於：開放性感染傷口、潰瘍或急性膿皰型乾癬、妊娠第一期（1-3個月）']
-  },
+  // ── 1. 抗痤瘡 ──
+  {id:"tifforly",brand:"Tifforly gel",cn:"蒂膚麗凝膠",comp:"Adapalene 0.1%, 15g/tube",cat:"抗痤瘡",catColor:"var(--tag-acne)",
+   usage:"睡前使用一次",
+   notes:["使用後要盡量避免陽光的曝曬（包含日光燈），並做好防曬措施","避免接觸眼睛及黏膜","只需塗抹薄薄一層於患部即可"]},
+  {id:"aczo",brand:"Aczo gel",cn:"雅若凝膠",comp:"Benzoyl Peroxide 5%, 10g/tube",cat:"抗痤瘡",catColor:"var(--tag-acne)",
+   usage:"一天一到兩次",
+   notes:["使用後要盡量避免陽光的曝曬（包含日光燈），並做好防曬措施","避免接觸眼睛及黏膜","只需塗抹薄薄一層於患部即可"]},
+
+  // ── 2. 陰道外用乳膏 ──
+  {id:"premarin",brand:"Premarin Vaginal Cream",cn:"普力馬林陰道乳膏",comp:"Estrogens conjugated 0.65mg/g, 14g/tube",cat:"陰道外用乳膏",catColor:"var(--tag-vaginal)",
+   usage:"建議睡前使用。通常使用三個星期之後要休息一個星期，或週期性短期使用。\n\n【使用方法】\n① 將雙手洗淨，打開軟膏管子\n② 將藥管拴緊在軟膏管嘴上\n③ 依醫師指示的劑量，擠壓乳膏於塗藥管內\n④ 將塗藥器旋開\n⑤ 躺下後膝蓋彎曲，將塗藥管置入陰道深處，再推出藥膏，使用完後平躺5~10分鐘\n⑥ 將塗藥管取出，以少許肥皂及溫水清洗即可",
+   notes:["室溫下保存即可","在開始或恢復使用任何雌激素治療前，應先取得患者完整病史及其家族病史。治療前檢查及定期體檢應包括血壓、乳房、腹部及骨盆腔等器官，以及子宮頸抹片","陰道塗抹部位不適包括燒痛、刺激感","使用過量的雌激素可能會引起噁心、嘔吐、乳房觸痛、頭暈、腹痛、睡意/倦怠；婦女可能會出現停藥後出血的情形"]},
+
+  // ── 3. 類固醇 ──
+  {id:"ciprosone",brand:"Ciprosone cream",cn:"敏撲寧乳膏",comp:"Betamethasone 0.5mg/g, 5g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"二級（強效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥，避免長期或大量廣範圍塗抹使用","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"clobetasol-oint",brand:"Clobetasol ointment",cn:"可立舒軟膏",comp:"Clobetasol 0.5mg/g, 7g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"一級（超強效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥，避免長期或大量廣範圍塗抹使用","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"vimax",brand:"Vimax foaming solution",cn:"可易適泡沫液",comp:"Clobetasol 0.05%, 25ml/bot",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"一級（超強效）",
+   usage:"泡沫液使用時應垂直倒立擠出泡沫液在杯蓋內，再用手指挖取適量泡沫塗抹患處；勿將泡沫直接擠在患處以免藥物過量",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥，避免長期或大量廣範圍塗抹使用","正確使用方式：垂直倒立擠出。噴嘴朝上、斜角朝上、水平擠壓、斜角朝下皆為錯誤方式"]},
+  {id:"cloba",brand:"Cloba cream",cn:"可貝乳膏",comp:"Clobetasone 0.5mg/g, 5g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"六級（弱效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"topsym-cream",brand:"Topsym cream",cn:"妥膚淨親水軟膏",comp:"Fluocinonide 0.05%, 5g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"二級（強效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"topsym-lotion",brand:"Topsym lotion",cn:"妥膚淨洗劑",comp:"Fluocinonide 0.05%, 10ml/bot",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"二級（強效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","適用於毛髮濃密部位"]},
+  {id:"nerison",brand:"Nerison fatty ointment",cn:"乃利爽脂肪性軟膏",comp:"Diflucortolone 0.1%, 10g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"三級（強效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"deflusone",brand:"Deflusone DMS cream",cn:"德敏妍乳膏",comp:"Fluticasone 0.05%, 20g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"五級（中效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"futisone",brand:"Futisone cream",cn:"膚益舒乳膏",comp:"Fluticasone 0.05%, 15g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"五級（中效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"corts",brand:"Cort.S. ointment",cn:"皮質醇軟膏",comp:"Hydrocortisone 1%, 50g/bot",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"七級（弱效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"elisone",brand:"Elisone cream",cn:"安膚樂乳膏",comp:"Mometasone 0.1%, 5g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"四級（中效）",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","開封後請將瓶蓋鎖緊，並於1個月內使用完畢"]},
+  {id:"ureson",brand:"Ureson",cn:"優膚松乳膏",comp:"Hydrocortisone 10mg + Urea 100mg/g, 16g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"含Urea保濕",
+   notes:["只需塗抹薄薄一層在患部即可","勿自行停藥、調藥","含Urea成分，具保濕軟化角質功能"]},
+  {id:"flucort",brand:"Flucort-F",cn:"膚潤康益福軟膏",comp:"Fluocinolone 0.25mg + Fradiomycin 3.5mg/g, 5g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"含抗生素",
+   notes:["只需塗抹薄薄一層在患部即可","含Fradiomycin抗生素成分","勿自行停藥、調藥"]},
+  {id:"ulex",brand:"Ulex",cn:"悠力素乳膏",comp:"Hydrocortisone 2.5mg + Crotamiton 100mg/g, 10g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"含止癢成分/亦用於抗疥蟲",
+   notes:["只需塗抹薄薄一層在患部即可","含類固醇，對類固醇或Crotamiton過敏者不可使用","請勿用於臉部、眼睛、黏膜以及傷口處","使用前先沐浴並擦乾"]},
+  {id:"econalone",brand:"Econalone",cn:"欲克黴乳膏",comp:"Econazole 10mg + Triamcinolone 1mg/g, 10g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"含抗黴菌成分",
+   notes:["含Econazole（抗黴菌）+ Triamcinolone（類固醇）","兼具抗發炎及抗黴菌效果","勿自行停藥、調藥"]},
+  {id:"daivobet",brand:"Daivobet",cn:"得膚寶軟膏劑",comp:"Betamethasone 0.5mg + Calcipotriol 50mcg/g, 30g/tube",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"含抗乾癬成分",
+   notes:["含Betamethasone（類固醇），避免大面積使用於受損皮膚、密閉性療法、黏膜與皮膚皺摺處","否則會增加類固醇的全身性吸收，可能引發類固醇治療之相關副作用","使用後須洗手","不建議使用於臉部"]},
+  {id:"xamiol",brand:"Xamiol Gel",cn:"絲玫歐凝膠",comp:"Betamethasone 0.5mg + Calcipotriol 50mcg/g, 30g/bot",cat:"類固醇",catColor:"var(--tag-steroid)",extra:"含抗乾癬成分",
+   notes:["開封後請於3個月內使用完畢","使用前需振搖","使用後不要立刻洗頭，且不可過度曝曬於天然或人工日光下","含Betamethasone（類固醇），避免大面積使用於受損皮膚、密閉性療法、黏膜與皮膚皺摺處"]},
+
+  // ── 4. 抗黴菌 ──
+  {id:"mentax",brand:"Mentax",cn:"黴可舒乳膏",comp:"Butenafine 1%, 10g/tube",cat:"抗黴菌",catColor:"var(--tag-antifungal)",
+   notes:["請置於小孩接觸不到之處","避免陽光直射，宜保存於陰涼處","除非藥師或醫師指示，此類製劑勿使用於大面積體表或皮膚深層感染","非藥師、藥劑生或醫師指示，使用皮膚外用藥後請勿覆蓋，以免增加副作用","黴菌治療難以根治，請遵循醫囑完成治療療程，勿擅自停藥","曾對imidazole類藥物產生過敏者須謹慎，注意交叉反應之可能"]},
+  {id:"mycosten",brand:"Mycosten",cn:"黴克頓乳膏",comp:"Clotrimazole 10mg/g, 10g/tube",cat:"抗黴菌",catColor:"var(--tag-antifungal)",
+   notes:["請置於小孩接觸不到之處","避免陽光直射，宜保存於陰涼處","除非藥師或醫師指示，勿使用於大面積體表或皮膚深層感染","非藥師、藥劑生或醫師指示，使用皮膚外用藥後請勿覆蓋，以免增加副作用","黴菌治療難以根治，請遵循醫囑完成治療療程，勿擅自停藥","曾對imidazole類藥物產生過敏者須謹慎"]},
+  {id:"zalain",brand:"Zalain gel",cn:"達來外用凝膠",comp:"Sertaconazole 2%, 30ml/bot",cat:"抗黴菌",catColor:"var(--tag-antifungal)",
+   usage:"【頭皮用法】取適量塗抹於頭皮或頭髮，經3-5分鐘後以清水沖洗。一週使用兩次，連續用2-4週",
+   notes:["請置於小孩接觸不到之處","避免陽光直射，宜保存於陰涼處","除非藥師或醫師指示，勿使用於大面積體表或皮膚深層感染","非藥師、藥劑生或醫師指示，使用皮膚外用藥後請勿覆蓋，以免增加副作用","黴菌治療難以根治，請遵循醫囑完成治療療程，勿擅自停藥","曾對imidazole類藥物產生過敏者須謹慎"]},
+  {id:"exelderm",brand:"Exelderm",cn:"優足達親水軟膏",comp:"Sulconazole nitrate 1%, 5g/tube",cat:"抗黴菌",catColor:"var(--tag-antifungal)",
+   notes:["請置於小孩接觸不到之處","避免陽光直射，宜保存於陰涼處","除非藥師或醫師指示，勿使用於大面積體表或皮膚深層感染","非藥師、藥劑生或醫師指示，使用皮膚外用藥後請勿覆蓋，以免增加副作用","黴菌治療難以根治，請遵循醫囑完成治療療程，勿擅自停藥"]},
+  {id:"pasca",brand:"Pasca",cn:"保濕康凝膠",comp:"Tolnaftate 20mg + Methyl salicylate 20mg, 10g/tube",cat:"抗黴菌",catColor:"var(--tag-antifungal)",
+   notes:["請置於小孩接觸不到之處","避免陽光直射，宜保存於陰涼處","除非藥師或醫師指示，勿使用於大面積體表或皮膚深層感染","非藥師、藥劑生或醫師指示，使用皮膚外用藥後請勿覆蓋，以免增加副作用","黴菌治療難以根治，請遵循醫囑完成治療療程，勿擅自停藥"]},
+  // PDF p.15: Econalone 也列在抗黴菌分類
+  {id:"econalone-af",brand:"Econalone",cn:"欲克黴乳膏",comp:"Econazole 10mg + Triamcinolone 1mg/g, 10g/tube",cat:"抗黴菌",catColor:"var(--tag-antifungal)",extra:"含類固醇複方",
+   notes:["含Econazole（抗黴菌）+ Triamcinolone（類固醇）","兼具抗發炎及抗黴菌效果","請置於小孩接觸不到之處","黴菌治療難以根治，請遵循醫囑完成治療療程","曾對imidazole類藥物產生過敏者須謹慎"]},
+
+  // ── 5. 抗乾癬 ──
+  {id:"daivonex",brand:"Daivonex",cn:"得膚寧軟膏",comp:"Calcipotriol 50mcg/g, 30g/tube",cat:"抗乾癬",catColor:"var(--tag-psoriasis)",
+   notes:["不建議使用於臉部，因為容易造成刺激反應","使用後須洗手","使用本品可能於患部或其周圍皮膚出現短暫性刺激，若此現象持續發生，須停藥並回診告知醫師","可能造成可逆性血鈣上升，若超出正常值則應停藥","儲存：置於室溫(15-25℃)、避免陽光照射，因本製劑有可燃性，避免接觸火苗"]},
+  // PDF p.19: Daivobet 也列在抗乾癬分類
+  {id:"daivobet-ps",brand:"Daivobet",cn:"得膚寶軟膏劑",comp:"Betamethasone 0.5mg + Calcipotriol 50mcg/g, 30g/tube",cat:"抗乾癬",catColor:"var(--tag-psoriasis)",extra:"含類固醇複方",
+   notes:["不建議使用於臉部","使用後須洗手","可能造成可逆性血鈣上升","含Betamethasone（類固醇），避免大面積使用於受損皮膚、密閉性療法、黏膜與皮膚皺摺處","儲存：置於室溫(15-25℃)、避免陽光照射，因本製劑有可燃性，避免接觸火苗"]},
+  // PDF p.19: Xamiol 也列在抗乾癬分類
+  {id:"xamiol-ps",brand:"Xamiol Gel",cn:"絲玫歐凝膠",comp:"Betamethasone 0.5mg + Calcipotriol 50mcg/g, 30g/bot",cat:"抗乾癬",catColor:"var(--tag-psoriasis)",extra:"含類固醇複方",
+   notes:["開封後請於3個月內使用完畢","使用前需振搖","使用後不要立刻洗頭，且不可過度曝曬於天然或人工日光下","含Betamethasone（類固醇），避免大面積使用於受損皮膚、密閉性療法、黏膜與皮膚皺摺處","儲存：置於室溫(15-25℃)、避免陽光照射，因本製劑有可燃性，避免接觸火苗"]},
+
+  // ── 6. 外傷 ──
+  {id:"biodyne",brand:"Biodyne",cn:"百潔碘軟膏",comp:"Povidone iodine 10%, 10g/tube",cat:"外傷",catColor:"var(--tag-wound)",
+   notes:["室溫下儲放","開封後請鎖緊瓶蓋，並於1個月內使用完畢"]},
+  {id:"biomycin",brand:"Biomycin",cn:"欣黴素藥膏",comp:"Neomycin 5mg + Tyrothricin 0.5mg/g, 30g/tube",cat:"外傷",catColor:"var(--tag-wound)",
+   notes:["室溫下儲放","開封後請鎖緊瓶蓋，並於1個月內使用完畢"]},
+  {id:"fusidine",brand:"Fusidine cream",cn:"膚喜定乳膏",comp:"Fusidic acid 2%, 5g/tube",cat:"外傷",catColor:"var(--tag-wound)",
+   notes:["室溫下儲放","開封後請鎖緊瓶蓋，並於1個月內使用完畢"]},
+  {id:"fusidin",brand:"Fusidin cream",cn:"膚即淨乳膏",comp:"Fusidic acid 2%, 15g/tube",cat:"外傷",catColor:"var(--tag-wound)",
+   notes:["室溫下儲放","開封後請鎖緊瓶蓋，並於1個月內使用完畢"]},
+
+  // ── 7. 止癢 ──
+  {id:"cboint",brand:"C.B oint",cn:"強力施美藥膏",comp:"Chlorpheniramine, Lidocaine, Menthol, Camphor, 5g/tube",cat:"止癢",catColor:"var(--tag-itch)",
+   notes:["⚠️ 蠶豆症患者禁止使用"]},
+  {id:"ichderm",brand:"Ichderm",cn:"普膚乳膏",comp:"Doxepin 0.5%, 15g/tube",cat:"止癢",catColor:"var(--tag-itch)",
+   notes:["健規限成人使用，每次處方不超過7天"]},
+  {id:"sinbaby",brand:"Sinbaby lotion",cn:"金貝比嬰兒擦劑",comp:"ZnO, Diphenhydramine, Dibucane, Camphor, Benzalkonium, Silicone Oil, 120ml/bot",cat:"止癢",catColor:"var(--tag-itch)",
+   notes:["⚠️ 蠶豆症患者禁止使用"]},
+
+  // ── 8. 燙傷 ──
+  {id:"siliverzine",brand:"Siliverzine",cn:"燙膚舒乳膏",comp:"Sulfadiazine Silver 10mg, 20g/tube (另有500g/bot)",cat:"燙傷",catColor:"var(--tag-burn)",
+   usage:"患部須塗佈完全且厚度達2~3 mm，塗敷後不需馬上裹上紗布，第二天將前日的乳膏以溫水清潔，再繼續塗敷直到出現治療效果",
+   notes:["開封後保存期限為一個月","主成分Silver sulfadiazine物理特性關係，開封後藥品顏色會逐漸變深，此為正常現象","金屬會加速藥品顏色變深，建議使用非金屬器具取藥","⚠️ 蠶豆症患者、肝功能不良、腎功能不良之患者要謹慎使用"]},
+
+  // ── 9. 抗疥蟲 ──
+  // PDF p.24: Ulex 也列在抗疥蟲分類
+  {id:"ulex-scab",brand:"Ulex",cn:"悠力素乳膏",comp:"Crotamiton 100mg + Hydrocortisone 2.5mg/g, 10g/tube",cat:"抗疥蟲",catColor:"var(--tag-scabies)",extra:"含類固醇",
+   notes:["使用前先沐浴並擦乾","含類固醇，對類固醇或Crotamiton過敏者不可使用","請勿用於臉部、眼睛、黏膜以及傷口處"]},
+  {id:"bblotion",brand:"B.B.lotion",cn:"利蝨洗液",comp:"Benzyl Benzoate 25%, 100ml/bot",cat:"抗疥蟲",catColor:"var(--tag-scabies)",
+   usage:"【疥瘡】\n① 每次使用前請先振搖均勻\n② 將患部用肥皂於溫水中清洗乾淨，擦乾後將藥膏塗抹全身（從頸部到腳底）\n③ 24小時後再用肥皂與溫水徹底清洗乾淨\n\n【蝨感染】\n① 每次使用前請先振搖均勻\n② 將頭髮洗淨擦乾後，再將藥品倒到手上，以手充分搓揉頭髮與頭皮約3-4分鐘後，再以水沖洗乾淨\n③ 24小時後，以洗髮精或肥皂與溫水徹底清洗乾淨，再以細齒髮梳徹底刷除毛髮上的蝨卵或蝨屑",
+   notes:["使用前先沐浴並擦乾","請勿用於臉部、眼睛、黏膜以及傷口處"]},
+
+  // ── 10. 痔瘡 ──
+  {id:"highxylmol",brand:"High-Xylmol",cn:"樂癒痔軟膏",comp:"Lidocaine 25mg + Phenylephrine 1mg + Betamethasone 0.5mg/g, 10g/tube",cat:"痔瘡",catColor:"var(--tag-hemorrhoid)",
+   usage:"建議在排便後使用，使用前將肛門部位洗淨並擦乾。\n\n外痔：清潔後取適量塗抹於患部。\n\n內痔：打開軟管蓋子，將塗藥輔助器拴緊在軟管上，拔掉輔助器蓋子，小心地插入直腸內至患部，擠出適量的藥膏至患部，再將它取出。\n\n使用後將輔助器與軟管分開，用少許肥皂和清水沖洗即可",
+   notes:["可能會引起局部短暫刺激"]},
+
+  // ── 11. 角質軟化 ──
+  {id:"salic",brand:"Salic ointment",cn:"速立康軟膏",comp:"Salicylic acid 2.5%, 10g/tube",cat:"角質軟化",catColor:"var(--tag-keratolytic)",
+   notes:["建議勿塗抹到正常皮膚，可能會有刺激感和灼傷","只限於外用，亦不能觸及眼睛或黏膜部位","勿大範圍及長期使用","若與其他藥膏一起使用時，優先使用速立康軟膏，因為其具有軟化角質的功能，能幫助後續使用的藥膏更有效吸收"]},
+  {id:"duofilm",brand:"Duofilm solution",cn:"治疣液",comp:"Salicylic acid 16.7% + Lactic acid 16.7%, 15ml/bot",cat:"角質軟化",catColor:"var(--tag-keratolytic)",
+   usage:"【治疣液使用方法】\n① 先將疣（雞眼）之部位用熱水浸泡五分鐘，然後用乾毛巾擦乾\n② 疣（雞眼）的表面用浮石或指甲剪、挫刀輕輕磨擦幾下除去多餘角質\n③ 將適量的治疣液刷在疣（雞眼）的部位，每天二次；每次刷兩遍，刷第二遍之前必先等前一遍乾後才能再刷（可用透氣膠帶輕敷於患部）",
+   notes:["建議勿塗抹到正常皮膚","只限於外用，不能觸及眼睛或黏膜部位","勿大範圍及長期使用"]},
+
+  // ── 12. 收斂 ──
+  {id:"zin",brand:"Zin ointment",cn:"氧化鋅軟膏",comp:"Zinc oxide 20%, 28.4g/tube",cat:"收斂",catColor:"var(--tag-astringent)",
+   notes:["限外用，勿觸及眼睛或黏膜部位","可治療及預防尿布疹，和其他輕微的皮膚問題（燙傷、割傷或刮傷等），原理是在皮膚上形成一道屏障以隔絕刺激物質或濕氣","勿大範圍及長期使用","使用後若症狀沒有好轉、持續惡化超過7天或在幾天後復發，應告知您的醫師","副作用：多數人使用此藥不會有嚴重的副作用，但若出現皮膚搔癢、過敏、起疹、發癢紅腫，請先就醫"]},
+
+  // ── 13. 牙齦腫 ──
+  {id:"enoxolone",brand:"Enoxolone Gingival Paste",cn:"齒博士牙齦膏",comp:"Enoxolone（甘草次酸）1g, 80g/tube",cat:"牙齦腫",catColor:"var(--tag-gum)",
+   usage:"口腔清潔後可取適量牙齦膏，使用軟毛牙刷或手指頭輕輕按摩牙齦數分鐘，隨後漱口",
+   notes:["有長期牙齦發炎及紅腫症狀或牙周病及假牙問題，建議應盡速就醫，非使用此牙齦膏來緩解","有癲癇病史或最近發作，須告知醫師","⚠️ 小於三歲之幼童禁止使用，因為含有薄荷的成分，過量會引起痙攣"]},
+
+  // ── 14. 外觀改善 ──
+  {id:"cleanfleck",brand:"Cleanfleck cream",cn:"宜斑淨乳膏",comp:"Hydroquinone 40mg + Tretinoin 0.5mg + Fluocinolone 0.1mg, 5g/tube",cat:"外觀改善",catColor:"var(--tag-cosmetic)",extra:"淡斑",
+   usage:"一天一次晚上睡前30min前使用。\n晚上使用無皂鹼低刺激的洗面乳後，再進行擦拭。\n早上注意防曬，配合防曬乳與衣物遮蔽",
+   notes:["不可塗抹於傷口、眼睛","塗抹於病灶，延伸至周圍正常皮膚半吋","不可加蓋於傷口","至少連續使用4周以上才能看到效果，請一定要有耐心！"]},
+  {id:"hirudoid",brand:"Hirudoid cream",cn:"喜療瘀乳膏",comp:"Heparinoid, 14g/tube",cat:"外觀改善",catColor:"var(--tag-cosmetic)",extra:"消腫、去瘀血、除疤",
+   notes:["限外用，塗抹於患部輕輕按摩"]},
+
+  // ── 15. 雄性禿 ──
+  {id:"minoxidil5",brand:"PBF Minoxidil solution 5%",cn:"寶齡昇髮密碼養髮液 5%",comp:"Minoxidil 5%, 60ml/bot",cat:"雄性禿",catColor:"var(--tag-alopecia)",
+   usage:"每天使用兩次，每次1 ml（按壓6下），均勻塗抹於患部。使用前患部必須完全乾燥，由患部中心開始塗抹。每日總劑量不得超過2 ml",
+   notes:[]},
+  {id:"minoxidil2",brand:"PBF Minoxidil solution 2%",cn:"寶齡昇髮密碼養髮液 2%",comp:"Minoxidil 2%, 60ml/bot",cat:"雄性禿",catColor:"var(--tag-alopecia)",
+   usage:"每天使用兩次，每次1 ml（按壓6下），均勻塗抹於患部。使用前患部必須完全乾燥，由患部中心開始塗抹。每日總劑量不得超過2 ml",
+   notes:[]},
+
+  // ── 16. 其他 ──
+  {id:"escin",brand:"Escin gel",cn:"益欣凝膠",comp:"Escin 15mg/g, 30g/tube",cat:"其他",catColor:"var(--tag-other)",extra:"改善慢性靜脈功能不全引起局部腫脹之輔助療法",
+   notes:["勿接觸眼睛及黏膜","因為含有薄荷腦，禁止30個月以下的幼兒使用，請放在小孩拿不到之處"]},
+  {id:"soolantra",brand:"Soolantra",cn:"舒利達乳膏",comp:"Ivermectin 10mg/g, 30g/tube",cat:"其他",catColor:"var(--tag-other)",extra:"成人酒槽（丘疹膿皰皮疹）發炎病灶的局部治療",
+   usage:"每天使用一次，最多持續4個月。治療療程中應每天使用，如果使用3個月後沒有改善應中止治療。\n\n給藥方式：臉部分為5個區域，每個區域取豌豆大小的藥膏量塗抹於皮膚上，分別為前額、下巴、鼻子及兩頰",
+   notes:["開封後請於6個月內使用完畢","應薄薄一層塗抹於整個臉部，但避開眼睛、嘴唇及黏膜","藥品乾燥後可使用化妝品"]},
+  {id:"pinetarsol",brand:"Pinetarsol gel",cn:"松木舒敏凝膠",comp:"Pinetarsol Gel含Tar 1.6% w/w, 100g/tube",cat:"其他",catColor:"var(--tag-other)",extra:"牛皮癬、濕疹緩解皮膚搔癢",
+   usage:"【身體皮膚（濕疹、牛皮癬、搔癢症狀）】\n① 先用清水沖濕患部\n② 將本品塗抹並完全覆蓋患部\n③ 停留5-10分鐘可輕輕按摩起泡同時清潔身體（本品含有溫和清潔成分，使用後無需另外使用其他清潔產品）\n④ 用清水沖洗\n\n【頭皮（乾癬、搔癢症狀）】\n① 先用清水沖濕頭皮\n② 取適量本品塗抹於頭皮患部\n③ 停留10-20分鐘可輕輕按摩起泡同時清潔頭髮（可搭配平日用洗髮精）\n④ 用清水沖洗",
+   notes:["不應使用於：開放性的感染傷口、潰瘍或急性膿泡型乾癬","⚠️ 孕婦於妊娠第一期(1-3個月)避免使用"]},
 ];
 
-let currentCat = 'all';
-let currentSearch = '';
-let currentView = 'search';
+const CATS = [...new Set(DRUGS.map(d=>d.cat))];
+const CAT_COLORS = {};
+DRUGS.forEach(d=>{CAT_COLORS[d.cat]=d.catColor});
 
-function switchView(view) {
-  currentView = view;
-  document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-  
-  const searchWrap = document.getElementById('searchWrap');
-  const catScroll = document.getElementById('catScroll');
-  
-  if (view === 'search') {
-    document.getElementById('viewSearch').classList.add('active');
-    document.getElementById('navSearch').classList.add('active');
-    searchWrap.style.display = 'block';
-    catScroll.style.display = 'flex';
-  } else if (view === 'potency') {
-    document.getElementById('viewPotency').classList.add('active');
-    document.getElementById('navPotency').classList.add('active');
-    searchWrap.style.display = 'none';
-    catScroll.style.display = 'none';
-  } else if (view === 'tips') {
-    document.getElementById('viewTips').classList.add('active');
-    document.getElementById('navTips').classList.add('active');
-    searchWrap.style.display = 'none';
-    catScroll.style.display = 'none';
-  }
+let currentCat = "全部";
+let currentSearch = "";
+let currentTab = "search";
+
+// ═══ RENDER ═══
+function renderCatPills(){
+  const el = document.getElementById('catScroll');
+  el.innerHTML = `<span class="cat-pill active" onclick="pickCat('全部')">全部 (${DRUGS.length})</span>` +
+    CATS.map(c=>{
+      const n = DRUGS.filter(d=>d.cat===c).length;
+      return `<span class="cat-pill" onclick="pickCat('${c}')">${c} (${n})</span>`;
+    }).join('');
 }
 
-function highlight(text, query) {
-  if (!query) return text;
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
-}
-
-function renderCards() {
-  const q = currentSearch.toLowerCase().trim();
-  const filtered = DRUGS.filter(d => {
-    const matchCat = currentCat === 'all' || d.cat === currentCat;
-    const matchQ = !q || 
-      d.brand.toLowerCase().includes(q) || 
-      d.zh.includes(q) || 
-      d.ingredient.toLowerCase().includes(q) ||
-      d.cat.includes(q) ||
-      (d.usage && d.usage.includes(q)) ||
-      (d.notes && d.notes.some(n => n.includes(q)));
-    return matchCat && matchQ;
+function pickCat(c){
+  currentCat = c;
+  document.querySelectorAll('.cat-pill').forEach(el=>{
+    el.classList.toggle('active', el.textContent.startsWith(c));
   });
+  renderCards();
+}
 
-  const info = document.getElementById('resultsInfo');
-  info.innerHTML = q ? `搜尋「<span>${q}</span>」找到 <span>${filtered.length}</span> 項藥品` : `共 <span>${filtered.length}</span> 項藥品`;
+function clearSearch(){
+  document.getElementById('searchInput').value='';
+  currentSearch='';
+  document.getElementById('clearBtn').style.display='none';
+  renderCards();
+}
 
-  const list = document.getElementById('cardList');
-  if (filtered.length === 0) {
-    list.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><h3>找不到相關藥品</h3><p style="font-size:13px">試試其他關鍵字</p></div>`;
-    return;
+function getFiltered(){
+  let list = DRUGS;
+  if(currentCat!=='全部') list = list.filter(d=>d.cat===currentCat);
+  if(currentSearch){
+    const q = currentSearch.toLowerCase();
+    list = list.filter(d=>
+      d.brand.toLowerCase().includes(q)||d.cn.includes(q)||
+      d.comp.toLowerCase().includes(q)||d.cat.includes(q)||
+      (d.extra||'').toLowerCase().includes(q)||
+      (d.notes||[]).join(' ').toLowerCase().includes(q)||
+      (d.usage||'').toLowerCase().includes(q)
+    );
   }
+  return list;
+}
 
-  list.innerHTML = filtered.map((d, idx) => {
-    const color = CAT_COLORS[d.cat] || '#6ee7b7';
-    const hasNotes = d.notes && d.notes.length > 0;
-    const cardId = `card-${idx}`;
-    
-    let potencyHtml = '';
-    if (d.potency) {
-      potencyHtml = `<span class="potency-badge" style="background:${d.potencyColor}22;color:${d.potencyColor};border:1px solid ${d.potencyColor}44">⚡ ${highlight(d.potency, q)}</span>`;
-    }
+function renderCards(){
+  const list = getFiltered();
+  document.getElementById('resultCount').textContent = `共 ${list.length} 筆結果`;
+  const el = document.getElementById('cardList');
+  el.innerHTML = list.map((d,i)=>`
+    <div class="drug-card" style="animation-delay:${i*0.03}s">
+      <div class="drug-card-head" onclick="toggleCard('${d.id}')">
+        <div class="drug-card-left">
+          <div class="drug-brand">${d.brand}</div>
+          <div class="drug-cn">${d.cn}</div>
+          <div class="drug-comp">${d.comp}</div>
+          <div class="drug-tags">
+            <span class="drug-tag" style="background:${d.catColor}20;color:${d.catColor}">${d.cat}</span>
+            ${d.extra?`<span class="drug-tag" style="background:var(--info-light);color:var(--info)">${d.extra}</span>`:''}
+          </div>
+        </div>
+        <svg class="drug-card-arrow" id="arrow-${d.id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="drug-detail" id="detail-${d.id}">
+        <div class="drug-detail-inner">
+          ${d.usage?`
+          <div class="detail-section">
+            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>用法</h4>
+            <div class="usage-box">${d.usage.replace(/\n/g,'<br>')}</div>
+          </div>`:''}
+          ${d.notes&&d.notes.length?`
+          <div class="detail-section">
+            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>注意事項</h4>
+            ${d.notes.map(n=>`<div class="note-item${n.startsWith('⚠️')?'" style="color:var(--warn);font-weight:500':''}">${n}</div>`).join('')}
+          </div>`:''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
 
-    return `
-    <div class="drug-card">
-      <div class="card-header">
-        <div class="cat-dot" style="background:${color}"></div>
-        <div class="card-names">
-          <div class="drug-brand">${highlight(d.brand, q)}</div>
-          <div class="drug-zh">${highlight(d.zh, q)}</div>
-        </div>
-        <span class="cat-tag" style="color:${color}">${d.cat}</span>
+function toggleCard(id){
+  const detail = document.getElementById('detail-'+id);
+  const arrow = document.getElementById('arrow-'+id);
+  detail.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+// ═══ POTENCY PAGE ═══
+function renderPotency(){
+  const levels = [
+    {level:"一級（超強效）",color:"#c0392b",items:[
+      {brand:"Clobetasol ointment",cn:"可立舒軟膏",pct:"0.05%",comp:"Clobetasol propionate"},
+      {brand:"Vimax foaming solution",cn:"可易適泡沫液",pct:"0.05%",comp:"Clobetasol propionate"}]},
+    {level:"二級（強效）",color:"#e74c3c",items:[
+      {brand:"Ciprosone cream",cn:"敏撲寧乳膏",pct:"0.05%",comp:"Betamethasone dipropionate"},
+      {brand:"Topsym cream",cn:"妥膚淨親水軟膏",pct:"0.05%",comp:"Fluocinonide"},
+      {brand:"Topsym lotion",cn:"妥膚淨洗劑",pct:"0.05%",comp:"Fluocinonide"}]},
+    {level:"三級（強效）",color:"#e67e22",items:[
+      {brand:"Nerison fatty ointment",cn:"乃利爽脂肪性軟膏",pct:"0.1%",comp:"Diflucortolone valerate"}]},
+    {level:"四級（中效）",color:"#f39c12",items:[
+      {brand:"Elisone cream",cn:"安膚樂乳膏",pct:"0.1%",comp:"Mometasone furoate"}]},
+    {level:"五級（中效）",color:"#27ae60",items:[
+      {brand:"Deflusone DMS cream",cn:"德敏妍乳膏",pct:"0.05%",comp:"Fluticasone propionate"},
+      {brand:"Futisone cream",cn:"膚益舒乳膏",pct:"0.05%",comp:"Fluticasone propionate"}]},
+    {level:"六級（弱效）",color:"#2980b9",items:[
+      {brand:"Cloba cream",cn:"可貝乳膏",pct:"0.05%",comp:"Clobetasone butyrate"}]},
+    {level:"七級（弱效）",color:"#7f8c8d",items:[
+      {brand:"Cort.S. ointment",cn:"皮質醇軟膏",pct:"1%",comp:"Hydrocortisone acetate"}]},
+  ];
+  const el = document.getElementById('page-potency');
+  el.innerHTML = `<h2 style="font-size:18px;font-weight:900;margin-bottom:14px;color:var(--accent)">📊 類固醇效價表</h2>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:14px">第一級最強，第七級最弱。強度由成分、劑型及濃度共同決定。</p>
+    ${levels.map(l=>`
+    <div class="potency-card">
+      <div class="potency-header" style="background:${l.color}">${l.level}</div>
+      <div class="potency-items">
+        ${l.items.map(it=>`<div class="potency-item"><strong>${it.brand}</strong> ${it.cn}<span>${it.comp} ${it.pct}</span></div>`).join('')}
       </div>
-      <div class="card-body">
-        <div class="info-row">
-          <span class="info-label">成分</span>
-          <span class="info-val">${highlight(d.ingredient, q)}</span>
-        </div>
-        ${d.usage ? `<div class="info-row"><span class="info-label">用法</span><span class="info-val">${highlight(d.usage, q)}</span></div>` : ''}
-        ${potencyHtml ? `<div style="margin-top:4px">${potencyHtml}</div>` : ''}
-      </div>
-      ${hasNotes ? `
-      <button class="expand-btn" onclick="toggleNotes('${cardId}', this)">
-        <span>注意事項 (${d.notes.length})</span>
-        <span class="expand-icon" id="icon-${cardId}">▼</span>
-      </button>
-      <div class="notes-section" id="${cardId}">
-        <div class="notes-inner">
-          <h4>注意事項</h4>
-          ${d.notes.map((n, i) => `<div class="note-item"><span class="note-num">${i+1}.</span><span>${highlight(n, q)}</span></div>`).join('')}
-        </div>
-      </div>
-      ` : ''}
+    </div>`).join('')}
+    <h3 style="font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--accent)">📋 劑型選擇指南</h3>
+    <table class="form-table">
+      <tr><th>劑型</th><th>特性</th><th>適合部位</th></tr>
+      <tr><td><strong>軟膏 Ointment</strong></td><td>黏稠度最高</td><td>光滑無毛髮、乾燥或角質化部位</td></tr>
+      <tr><td><strong>乳膏 Cream</strong></td><td>容易推展，可水洗不油膩</td><td>皮膚濕潤或流汗部位</td></tr>
+      <tr><td><strong>凝膠 Gel / 洗劑 Lotion</strong></td><td>較清爽</td><td>毛髮濃密部位</td></tr>
+    </table>
+    <div style="background:var(--warn-light);border-radius:10px;padding:12px;margin-top:14px;font-size:12px;color:var(--warn);line-height:1.7">
+      <strong>⏰ 開封後使用期限</strong><br>
+      Oint/Cream：開封後請將瓶蓋鎖緊，並於<strong>1個月</strong>內使用完畢。<br>
+      Gel：開封後請於<strong>3個月</strong>內使用完畢。<br>
+      <span style="color:var(--text2)">但不同劑型含水量不同、防腐劑系統不同、包裝保存材料不同，不能一概而論。</span>
     </div>`;
-  }).join('');
 }
 
-function toggleNotes(id, btn) {
-  const section = document.getElementById(id);
-  const icon = document.getElementById('icon-' + id);
-  section.classList.toggle('open');
-  icon.classList.toggle('rotated');
-  btn.style.color = section.classList.contains('open') ? 'var(--accent)' : 'var(--text2)';
+// ═══ EDU PAGE ═══
+function renderEdu(){
+  const el = document.getElementById('page-edu');
+  el.innerHTML = `
+    <h2 style="font-size:18px;font-weight:900;margin-bottom:14px;color:var(--accent)">📖 衛教重點</h2>
+
+    <div class="edu-card">
+      <h3>🧴 外用製劑通用原則</h3>
+      <div class="edu-item">先洗手</div>
+      <div class="edu-item">照指示 / 仿單</div>
+      <div class="edu-item">擠出來，不放回</div>
+      <div class="edu-item">塗一層，不用多</div>
+      <div class="edu-item">沒指示，不加蓋</div>
+      <div class="edu-item">用完蓋起來</div>
+    </div>
+
+    <div class="edu-card">
+      <h3>🖐️ 塗抹方向</h3>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <div style="flex:1;background:var(--info-light);border-radius:10px;padding:10px;text-align:center;font-size:12px;line-height:1.6">
+          <div style="font-size:20px;margin-bottom:4px">🩹</div>
+          <strong>有傷口</strong><br>
+          →向外螺旋塗抹<br>→避免傷口感染
+        </div>
+        <div style="flex:1;background:var(--warn-light);border-radius:10px;padding:10px;text-align:center;font-size:12px;line-height:1.6">
+          <div style="font-size:20px;margin-bottom:4px">🔴</div>
+          <strong>具感染性的濕疹</strong><br>
+          →由外往內塗<br>→以免病灶擴大
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <h3>⏰ 開封後效期</h3>
+      <div class="edu-item">Oint/Cream：開封後 1個月 內使用完畢</div>
+      <div class="edu-item">Gel：開封後 3個月 內使用完畢</div>
+      <div class="edu-item">舒利達乳膏：開封後 6個月 內</div>
+      <div class="edu-item">燙膚舒乳膏：開封後 1個月 內</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:6px;padding-left:16px">不同劑型含水量不同、防腐劑系統不同、包裝保存材料不同，不能一概而論。</div>
+    </div>
+
+    <div class="edu-card">
+      <h3>🦶 香港腳處理流程</h3>
+      <div class="flow-row">
+        <div class="flow-box"><strong>輕微、局部</strong>外用抗黴菌藥膏</div>
+        <div class="flow-box"><strong>頑固、反覆發作</strong>外用藥膏+口服藥物（治療2-6週）</div>
+        <div class="flow-box"><strong>足部角質增厚</strong>外用藥膏+口服藥物+角質軟化藥</div>
+        <div class="flow-box"><strong>有開放性傷口、裂傷</strong>抗生素藥膏</div>
+      </div>
+      <div class="edu-item">保持腳的乾燥</div>
+      <div class="edu-item">鞋的選擇：涼鞋 > 布鞋 > 皮/膠鞋</div>
+      <div class="edu-item">鞋襪勿共用</div>
+      <div class="edu-item">潮濕處穿拖鞋、勿赤腳</div>
+    </div>
+
+    <div class="edu-card">
+      <h3>☀️ 汗斑衛教</h3>
+      <div class="edu-item">抗屑沐浴乳或洗髮乳塗抹全身約10分鐘後沖除（洗髮精是可以拿來洗全身的！）</div>
+      <div class="edu-item">運動後沖洗身體並擦乾</div>
+      <div class="edu-item">穿著寬鬆衣物（保持通風）</div>
+      <div class="edu-item">避免過度曝曬太陽</div>
+      <div class="edu-item">避免使用過油的保養品</div>
+      <div class="edu-item">如果過重，可以考慮減重</div>
+    </div>
+
+    <div class="edu-card">
+      <h3>⚠️ 蠶豆症禁用藥品</h3>
+      <div class="edu-item" style="color:var(--warn)">C.B oint（強力施美藥膏）— 含 Camphor/Menthol</div>
+      <div class="edu-item" style="color:var(--warn)">Sinbaby lotion（金貝比嬰兒擦劑）— 含 Camphor</div>
+      <div class="edu-item" style="color:var(--warn)">Siliverzine（燙膚舒乳膏）— 含 Sulfadiazine，須謹慎使用</div>
+    </div>
+
+    <div class="edu-card">
+      <h3>🌙 淡斑注意</h3>
+      <div class="edu-item">宜斑淨乳膏：一天一次晚上睡前30min前使用</div>
+      <div class="edu-item">晚上使用無皂鹼低刺激洗面乳後再擦拭</div>
+      <div class="edu-item">早上注意防曬，配合防曬乳與衣物遮蔽</div>
+      <div class="edu-item">至少連續使用4周以上才能看到效果</div>
+    </div>
+
+    <div style="text-align:center;padding:20px 0;font-size:11px;color:var(--text3)">
+      參考來源：義大醫療財團法人藥劑部 2021/11/09 編制
+    </div>
+  `;
 }
 
-// Search
+// ═══ TAB SWITCH ═══
+function switchTab(tab){
+  currentTab = tab;
+  document.getElementById('page-search').style.display = tab==='search'?'block':'none';
+  document.getElementById('page-potency').style.display = tab==='potency'?'block':'none';
+  document.getElementById('page-potency').classList.toggle('active',tab==='potency');
+  document.getElementById('page-edu').style.display = tab==='edu'?'block':'none';
+  document.getElementById('page-edu').classList.toggle('active',tab==='edu');
+  document.querySelectorAll('.bottom-nav button').forEach((btn,i)=>{
+    btn.classList.toggle('active',['search','potency','edu'][i]===tab);
+  });
+  document.querySelector('.search-area').style.display = tab==='search'?'block':'none';
+}
+
+// ═══ INIT ═══
 const searchInput = document.getElementById('searchInput');
 const clearBtn = document.getElementById('clearBtn');
-
-searchInput.addEventListener('input', e => {
-  currentSearch = e.target.value;
-  clearBtn.style.display = currentSearch ? 'block' : 'none';
+searchInput.addEventListener('input',e=>{
+  currentSearch=e.target.value;
+  clearBtn.style.display=currentSearch?'block':'none';
   renderCards();
 });
 
-clearBtn.addEventListener('click', () => {
-  searchInput.value = '';
-  currentSearch = '';
-  clearBtn.style.display = 'none';
-  searchInput.focus();
-  renderCards();
-});
-
-// Category
-document.querySelectorAll('.cat-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentCat = btn.dataset.cat;
-    renderCards();
-  });
-});
-
-// Init
-switchView('search');
+renderCatPills();
 renderCards();
+renderPotency();
+renderEdu();
 </script>
 </body>
 </html>
